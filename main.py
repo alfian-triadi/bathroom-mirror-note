@@ -6,11 +6,15 @@ assert 1 <= len(LINE) <= 140
 assert LINE.strip()
 assert "\n" not in LINE
 
-try:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-except OSError:
-    pass
+def main() -> None:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        with open("/output/entry.txt", "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        pass
+    print(LINE)
 
-print(LINE)
+
+if __name__ == "__main__":
+    main()
